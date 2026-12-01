@@ -1,4 +1,4 @@
-import { tools } from "nanocurrency-web";
+import nano from "nanocurrency-web";
 
 export function formatNanoRaw(raw: string): string | null {
   if (!raw) return null;
@@ -7,7 +7,7 @@ export function formatNanoRaw(raw: string): string | null {
   if (trimmed.startsWith("-")) return null;
 
   try {
-    const converted = tools.convert(trimmed, "RAW", "NANO");
+    const converted = nano.tools.convert(trimmed, "RAW", "NANO");
     return trimTrailingZeros(converted);
   } catch {
     return null;
